@@ -6,15 +6,19 @@ class _config:
     """Set insulin/carb sensitivity baselines."""
 
     def __init__(self):
-        self.insulin_tau: float = 55.0
+        self.insulin_tau: float = 70.0
         self.insulin_isf: float = 40.0
+        self.insulin_delay: float = 15.0
         self.carb_tau: float = 40.0
         self.carb_csf: float = 4.0
+        self.carb_delay: float = 0.0
 
     def __repr__(self) -> str:
         return (
+            f"Insulin onset delay: {self.insulin_delay} mins\n"
             f"Insulin peak effect time: {self.insulin_tau} mins\n"
             f"Insulin sensitivity: {self.insulin_isf} mg/dL per unit\n"
+            f"Carb onset delay: {self.carb_delay} mins\n"
             f"Carb peak effect time: {self.carb_tau} mins\n"
             f"Carb sensitivity: {self.carb_csf} mg/dL per gram\n"
         )

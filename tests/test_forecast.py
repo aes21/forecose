@@ -99,6 +99,7 @@ def test_kinetics(mock_dexcom, mock_timesfm_model):
     assert carbs_df["predicted_glucose"].iloc[-1] > df["predicted_glucose"].iloc[-1]
 
     insulin_df = df.add_event(type="insulin", units=10)
+    assert insulin_df["predicted_glucose"].iloc[0] == df["predicted_glucose"].iloc[0]
     assert insulin_df["predicted_glucose"].iloc[-1] < df["predicted_glucose"].iloc[-1]
 
     # verify clipping

@@ -28,8 +28,8 @@ class GlucoseForecast(pd.DataFrame):
 
         return forecast
     
-    def add_event(self, type: _TYPES, units: float, minutes_ago: int = 0, tau: float | None = None, sensitivity: float | None = None) -> GlucoseForecast:
-        """Applies an overly to account for insulin (downward) or carb (upward) events."""
+    def add_event(self, type: _TYPES, units: float, minutes_ago: int = 0, tau: float | None = None, sensitivity: float | None = None, delay: float | None = None) -> GlucoseForecast:
+        """Applies an overlay to account for insulin (downward) or carb (upward) events."""
         forecast = self.copy()
 
         # generate time vector with offset
@@ -38,7 +38,7 @@ class GlucoseForecast(pd.DataFrame):
 
         # factor prior impact
         t_all = np.concatenate(([minutes_ago], t_future))
-        impact_all = calculate_event_curve(t_array=t_all, type=type, units=units, tau=tau, sensitivity=sensitivity)
+        impact_all = calculate_event_curve(t_array=t_all, type=type, units=units, tau=tau, sensitivity=sensitivity, delay=delay)
 
         # calculate impact array
         impact_curve = impact_all[1:] - impact_all[0]
